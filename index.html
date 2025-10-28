@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Projetos Python e Banco de Dados</title>
+    <style>
+        /* Reset e estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            max-height: 60px; /* Altura máxima para a logo */
+            width: auto; /* Largura automática para manter proporção */
+            object-fit: contain; /* Garante que a imagem não seja distorcida */
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #e1b12c;
+        }
+        
+        /* Conteúdo principal */
+        main {
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/><path d="M0 0L100 100M100 0L0 100" stroke="%233a506b" stroke-width="1"/></svg>');
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e1b12c;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #fbc531;
+        }
+        
+        /* Seções */
+        .section {
+            margin-bottom: 3rem;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e1b12c;
+        }
+        
+        .section h3 {
+            color: #4a69bd;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .section p {
+            margin-bottom: 1rem;
+        }
+        
+        .section ul, .section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .card {
+            background-color: #f8f9fa;
+            border-left: 4px solid #4a69bd;
+            padding: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h4 {
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+        
+        .code-block {
+            background-color: #2c3e50;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            margin: 1rem 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: #e1b12c;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem;
+            }
+            
+            .logo-img {
+                max-height: 50px; /* Logo menor em dispositivos móveis */
+            }
+            
+            .logo-text {
+                font-size: 1.5rem; /* Texto menor em dispositivos móveis */
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-img {
+                max-height: 40px; /* Logo ainda menor em telas muito pequenas */
+            }
+            
+            .logo-text {
+                font-size: 1.3rem; /* Texto ainda menor em telas muito pequenas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="teste.png" alt="Logo" class="logo-img">
+                    <span class="logo-text">Gestão de Projetos</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#gestao-projetos">Gestão de Projetos</a></li>
+                        <li><a href="#banco-dados">Banco de Dados</a></li>
+                        <li><a href="#ferramentas">Ferramentas</a></li>
+                        <li><a href="#exemplos">Exemplos</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Gestão de Projetos em Python e Banco de Dados</h1>
+            <p>Aprenda a gerenciar projetos Python de forma eficiente e implementar soluções robustas de banco de dados</p>
+            <a href="#gestao-projetos" class="btn">Começar a Explorar</a>
+        </section>
+
+        <section id="gestao-projetos" class="section">
+            <h2>Gestão de Projetos em Python</h2>
+            <p>A gestão de projetos em Python envolve o uso de metodologias, ferramentas e boas práticas para desenvolver, manter e escalar aplicações Python de forma eficiente.</p>
+            
+            <h3>Metodologias Ágeis</h3>
+            <p>As metodologias ágeis são amplamente utilizadas no desenvolvimento de software Python:</p>
+            <ul>
+                <li><strong>Scrum:</strong> Framework iterativo e incremental para gerenciamento de projetos</li>
+                <li><strong>Kanban:</strong> Sistema visual para controle de fluxo de trabalho</li>
+                <li><strong>XP (Extreme Programming):</strong> Foco em qualidade de código e feedback contínuo</li>
+            </ul>
+            
+            <h3>Ferramentas de Gestão</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Git e GitHub</h4>
+                    <p>Controle de versão e colaboração em projetos Python. Essenciais para rastrear mudanças e facilitar o trabalho em equipe.</p>
+                </div>
+                <div class="card">
+                    <h4>JIRA</h4>
+                    <p>Software de gestão de projetos que ajuda no planejamento, acompanhamento e lançamento de software.</p>
+                </div>
+                <div class="card">
+                    <h4>Trello</h4>
+                    <p>Ferramenta visual baseada em quadros para organizar projetos e tarefas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="banco-dados" class="section">
+            <h2>Banco de Dados</h2>
+            <p>Os bancos de dados são componentes fundamentais em aplicações Python, armazenando e gerenciando dados de forma estruturada.</p>
+            
+            <h3>Tipos de Bancos de Dados</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Bancos Relacionais</h4>
+                    <p>MySQL, PostgreSQL, SQLite. Organizam dados em tabelas com relacionamentos definidos.</p>
+                </div>
+                <div class="card">
+                    <h4>Bancos NoSQL</h4>
+                    <p>MongoDB, Redis, Cassandra. Flexíveis, adequados para dados não estruturados ou semiestruturados.</p>
+                </div>
+                <div class="card">
+                    <h4>Bancos em Memória</h4>
+                    <p>Redis, Memcached. Otimizados para velocidade, armazenando dados na memória principal.</p>
+                </div>
+            </div>
+            
+            <h3>ORM (Object-Relational Mapping)</h3>
+            <p>ORMs permitem interagir com bancos de dados usando objetos Python em vez de SQL direto:</p>
+            <ul>
+                <li><strong>SQLAlchemy:</strong> ORM poderoso e flexível para Python</li>
+                <li><strong>Django ORM:</strong> ORM integrado ao framework Django</li>
+                <li><strong>Peewee:</strong> ORM simples e expressivo</li>
+            </ul>
+        </section>
+
+        <section id="ferramentas" class="section">
+            <h2>Ferramentas Python para Gestão de Projetos</h2>
+            
+            <h3>Ambientes Virtuais</h3>
+            <p>Isolam dependências do projeto para evitar conflitos:</p>
+            <div class="code-block">
+                # Criar ambiente virtual<br>
+                python -m venv meu_projeto<br><br>
+                
+                # Ativar no Windows<br>
+                meu_projeto\Scripts\activate<br><br>
+                
+                # Ativar no Linux/Mac<br>
+                source meu_projeto/bin/activate
+            </div>
+            
+            <h3>Gerenciadores de Dependências</h3>
+            <ul>
+                <li><strong>pip:</strong> Gerenciador de pacotes padrão do Python</li>
+                <li><strong>Poetry:</strong> Ferramenta moderna para gerenciar dependências e empacotamento</li>
+                <li><strong>Pipenv:</strong> Combina pip e virtualenv em uma única ferramenta</li>
+            </ul>
+            
+            <h3>Frameworks para Desenvolvimento Web</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Django</h4>
+                    <p>Framework full-stack com ORM integrado, perfeito para aplicações complexas.</p>
+                </div>
+                <div class="card">
+                    <h4>Flask</h4>
+                    <p>Microframework leve e flexível, ideal para APIs e aplicações menores.</p>
+                </div>
+                <div class="card">
+                    <h4>FastAPI</h4>
+                    <p>Framework moderno para criação de APIs com tipagem e documentação automática.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="exemplos" class="section">
+            <h2>Exemplos Práticos</h2>
+            
+            <h3>Conexão com Banco de Dados usando SQLAlchemy</h3>
+            <div class="code-block">
+                from sqlalchemy import create_engine, Column, Integer, String<br>
+                from sqlalchemy.ext.declarative import declarative_base<br>
+                from sqlalchemy.orm import sessionmaker<br><br>
+                
+                # Configurar conexão<br>
+                engine = create_engine('sqlite:///meu_banco.db')<br>
+                Base = declarative_base()<br><br>
+                
+                # Definir modelo<br>
+                class Usuario(Base):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;__tablename__ = 'usuarios'<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;id = Column(Integer, primary_key=True)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;nome = Column(String(50))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;email = Column(String(100))<br><br>
+                
+                # Criar tabelas<br>
+                Base.metadata.create_all(engine)<br><br>
+                
+                # Criar sessão<br>
+                Session = sessionmaker(bind=engine)<br>
+                session = Session()<br><br>
+                
+                # Adicionar usuário<br>
+                novo_usuario = Usuario(nome="João Silva", email="joao@email.com")<br>
+                session.add(novo_usuario)<br>
+                session.commit()
+            </div>
+            
+            <h3>Estrutura de um Projeto Python</h3>
+            <div class="code-block">
+                meu_projeto/<br>
+                ├── README.md<br>
+                ├── requirements.txt<br>
+                ├── setup.py<br>
+                ├── src/<br>
+                │   ├── __init__.py<br>
+                │   ├── main.py<br>
+                │   ├── models/<br>
+                │   │   ├── __init__.py<br>
+                │   │   └── usuario.py<br>
+                │   ├── services/<br>
+                │   │   ├── __init__.py<br>
+                │   │   └── database.py<br>
+                │   └── utils/<br>
+                │       ├── __init__.py<br>
+                │       └── helpers.py<br>
+                ├── tests/<br>
+                │   ├── __init__.py<br>
+                │   └── test_main.py<br>
+                └── docs/<br>
+                    └── index.md
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 - Vitor Procópio</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Contato</a>
+                </div>
+                <p>Desenvolvido para fins educacionais</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
